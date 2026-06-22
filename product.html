@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f5ef" />
+    <title>Moon - Product Detail</title>
+    <link rel="stylesheet" href="./assets/site.css" />
+    <script defer src="./assets/tailwind.config.js"></script>
+    <script defer src="https://cdn.tailwindcss.com"></script>
+    <script defer src="./assets/data.js"></script>
+    <script defer src="./assets/site.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  </head>
+  <body data-page="shop" class="min-h-screen bg-paper text-stone-700">
+    <div data-site-header></div>
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <p class="text-[10px] uppercase tracking-[0.45em] text-stone-500">Home / Shop / Marin White Dinner Plate</p>
+
+      <section class="mt-5 overflow-hidden border border-stone-200 bg-white shadow-soft" x-data="{ qty: 1, color: 'Blue', active: 0 }">
+        <div class="grid gap-10 p-6 lg:grid-cols-[1.1fr_0.9fr] lg:p-10">
+          <div>
+            <div class="overflow-hidden bg-stone-50">
+              <img src="./assets/images/home-hero.jpg" alt="Marin White Dinner Plate" class="aspect-square w-full object-cover" />
+            </div>
+            <div class="mt-4 grid grid-cols-5 gap-3">
+              <template x-for="thumb in [
+                { id: 'a', src: './assets/images/home-hero.jpg' },
+                { id: 'b', src: './assets/images/home-promo.jpg' },
+                { id: 'c', src: './assets/images/home-hero.jpg' },
+                { id: 'd', src: './assets/images/home-promo.jpg' },
+                { id: 'e', src: './assets/images/home-hero.jpg' }
+              ]" :key="thumb.id">
+                <button type="button" class="overflow-hidden border border-stone-200">
+                  <img :src="thumb.src" alt="Gallery thumbnail" class="aspect-square w-full object-cover" />
+                </button>
+              </template>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div>
+              <h1 class="font-display text-5xl text-stone-900">Marin White Dinner Plate</h1>
+              <div class="mt-3 flex flex-wrap items-center gap-3 text-sm text-stone-500">
+                <span>★★★★★</span>
+                <span>(1256 Reviews)</span>
+                <span>Stock: in stock</span>
+              </div>
+              <div class="mt-4 flex items-end gap-3">
+                <span class="font-display text-4xl text-stone-900">$35</span>
+                <span class="pb-1 text-lg text-stone-400 line-through">$50</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-sm uppercase tracking-[0.28em] text-stone-500">Color: <span class="text-stone-900" x-text="color"></span></p>
+              <div class="mt-4 flex flex-wrap gap-3">
+                <template x-for="shade in ['Blue','Sand','Clay','Ink','Sage']" :key="shade">
+                  <button
+                    type="button"
+                    @click="color = shade"
+                    class="h-8 w-8 border"
+                    :class="color === shade ? 'border-stone-900 ring-2 ring-stone-900/20' : 'border-stone-300'"
+                    :style="{
+                      background:
+                        shade === 'Blue' ? '#c9dbe3' :
+                        shade === 'Sand' ? '#ece3d5' :
+                        shade === 'Clay' ? '#cfa58b' :
+                        shade === 'Ink' ? '#46505e' :
+                        '#c8d0bf'
+                    }"
+                    :aria-label="shade"
+                  ></button>
+                </template>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="inline-flex items-center border border-stone-300 bg-white">
+                <button type="button" @click="qty > 1 && qty--" class="px-4 py-2 text-stone-700">−</button>
+                <div class="min-w-12 px-3 text-center text-sm" x-text="qty"></div>
+                <button type="button" @click="qty++" class="px-4 py-2 text-stone-700">+</button>
+              </div>
+              <button type="button" class="inline-flex flex-1 items-center justify-center bg-ink px-6 py-3 text-xs uppercase tracking-[0.35em] text-white transition hover:bg-stone-900">
+                Add to cart
+              </button>
+              <button type="button" class="inline-flex items-center justify-center border border-stone-300 p-3 text-stone-700 transition hover:bg-stone-100">
+                <span class="sr-only">Wishlist</span>
+                ❤
+              </button>
+            </div>
+
+            <div class="space-y-3">
+              <button type="button" @click="active = active === 0 ? -1 : 0" class="flex w-full items-center justify-between border-b border-stone-200 py-3 text-left text-sm uppercase tracking-[0.28em] text-stone-800">
+                Details <span x-text="active === 0 ? '−' : '+'"></span>
+              </button>
+              <div x-show="active === 0" x-cloak class="text-sm leading-7 text-stone-500">
+                The Marin plate blends a cool glaze with a softly curved rim and an easy everyday profile.
+              </div>
+
+              <button type="button" @click="active = active === 1 ? -1 : 1" class="flex w-full items-center justify-between border-b border-stone-200 py-3 text-left text-sm uppercase tracking-[0.28em] text-stone-800">
+                Dimensions <span x-text="active === 1 ? '−' : '+'"></span>
+              </button>
+              <div x-show="active === 1" x-cloak class="text-sm leading-7 text-stone-500">
+                Diameter 27 cm, height 2.2 cm. Dishwasher safe and stackable for clean storage.
+              </div>
+
+              <button type="button" @click="active = active === 2 ? -1 : 2" class="flex w-full items-center justify-between border-b border-stone-200 py-3 text-left text-sm uppercase tracking-[0.28em] text-stone-800">
+                Reviews <span x-text="active === 2 ? '−' : '+'"></span>
+              </button>
+              <div x-show="active === 2" x-cloak class="text-sm leading-7 text-stone-500">
+                Quiet color, balanced weight and a matte finish that works beautifully with simple linen tables.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-10">
+        <div class="flex items-end justify-between gap-4">
+          <h2 class="font-display text-4xl text-stone-900">Similar items</h2>
+          <a href="shop.html" class="text-xs uppercase tracking-[0.35em] text-stone-500">View all</a>
+        </div>
+        <div x-data="{ items: moonData.similarItems }" class="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          <template x-for="item in items" :key="item.title">
+            <article class="border border-stone-200 bg-white shadow-soft">
+              <a href="product.html" class="block overflow-hidden">
+                <img :src="item.image" :alt="item.title" class="aspect-[3/4] w-full object-cover" />
+              </a>
+              <div class="p-4">
+                <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-stone-800" x-text="item.title"></h3>
+                <p class="mt-1 text-sm text-stone-500" x-text="item.price"></p>
+                <button class="mt-4 inline-flex w-full items-center justify-center border border-stone-300 px-4 py-2.5 text-xs uppercase tracking-[0.3em] text-stone-800 transition hover:bg-stone-900 hover:text-white">
+                  Add to cart
+                </button>
+              </div>
+            </article>
+          </template>
+        </div>
+      </section>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

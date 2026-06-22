@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f5ef" />
+    <title>Moon - Contact</title>
+    <link rel="stylesheet" href="./assets/site.css" />
+    <script defer src="./assets/tailwind.config.js"></script>
+    <script defer src="https://cdn.tailwindcss.com"></script>
+    <script defer src="./assets/data.js"></script>
+    <script defer src="./assets/site.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  </head>
+  <body data-page="contact" class="min-h-screen bg-paper text-stone-700">
+    <div data-site-header></div>
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <section class="overflow-hidden border border-stone-200 bg-white shadow-soft">
+        <div class="grid lg:grid-cols-[0.8fr_1.2fr]">
+          <div class="flex flex-col justify-center bg-[#433d4b] px-8 py-12 text-white sm:px-10">
+            <p class="text-[10px] uppercase tracking-[0.45em] text-white/60">Contact us</p>
+            <h1 class="mt-6 font-display text-5xl leading-none">Contact us</h1>
+            <p class="mt-5 text-sm leading-7 text-white/70">Follow us on social media and send us a note whenever you need help or project advice.</p>
+            <div class="mt-8 flex gap-3 text-white/80">
+              <span class="inline-flex h-8 w-8 items-center justify-center border border-white/25 text-xs">f</span>
+              <span class="inline-flex h-8 w-8 items-center justify-center border border-white/25 text-xs">ig</span>
+              <span class="inline-flex h-8 w-8 items-center justify-center border border-white/25 text-xs">p</span>
+              <span class="inline-flex h-8 w-8 items-center justify-center border border-white/25 text-xs">tw</span>
+            </div>
+          </div>
+        <img src="./assets/images/home-hero.jpg" alt="Contact Moon" class="min-h-[320px] w-full object-cover" />
+        </div>
+      </section>
+
+      <section class="mt-10 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]" x-data="{ sent: false }">
+        <div class="rounded-[2rem] border border-stone-200 bg-white p-8 shadow-soft sm:p-10">
+          <p class="text-[10px] uppercase tracking-[0.45em] text-stone-500">Get in touch with us</p>
+          <p class="mt-4 text-sm leading-7 text-stone-500">
+            Use the form for studio inquiries, retail orders or general questions.
+          </p>
+
+          <div class="mt-8 space-y-4 text-sm text-stone-600" x-data="{ items: moonData.contactInfo }">
+            <template x-for="item in items" :key="item.label">
+              <div class="border-b border-stone-200 pb-4">
+                <p class="text-[10px] uppercase tracking-[0.35em] text-stone-500" x-text="item.label"></p>
+                <p class="mt-2" x-text="item.value"></p>
+              </div>
+            </template>
+          </div>
+        </div>
+
+        <form class="rounded-[2rem] border border-stone-200 bg-white p-8 shadow-soft sm:p-10" @submit.prevent="sent = true">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="space-y-2 text-sm">
+              <span class="text-xs uppercase tracking-[0.3em] text-stone-500">Name</span>
+              <input type="text" placeholder="Samantha Clark" class="w-full border border-stone-300 bg-white px-4 py-3 outline-none transition focus:border-stone-700" />
+            </label>
+            <label class="space-y-2 text-sm">
+              <span class="text-xs uppercase tracking-[0.3em] text-stone-500">Email</span>
+              <input type="email" placeholder="name@email.com" class="w-full border border-stone-300 bg-white px-4 py-3 outline-none transition focus:border-stone-700" />
+            </label>
+            <label class="space-y-2 text-sm">
+              <span class="text-xs uppercase tracking-[0.3em] text-stone-500">Phone</span>
+              <input type="text" placeholder="+1 (800) 333-0000" class="w-full border border-stone-300 bg-white px-4 py-3 outline-none transition focus:border-stone-700" />
+            </label>
+            <label class="space-y-2 text-sm">
+              <span class="text-xs uppercase tracking-[0.3em] text-stone-500">Company</span>
+              <input type="text" placeholder="Moon" class="w-full border border-stone-300 bg-white px-4 py-3 outline-none transition focus:border-stone-700" />
+            </label>
+          </div>
+          <label class="mt-4 block space-y-2 text-sm">
+            <span class="text-xs uppercase tracking-[0.3em] text-stone-500">Message</span>
+            <textarea rows="6" placeholder="Type your message here..." class="w-full border border-stone-300 bg-white px-4 py-3 outline-none transition focus:border-stone-700"></textarea>
+          </label>
+          <button type="submit" class="mt-6 inline-flex w-full items-center justify-center bg-ink px-6 py-3 text-xs uppercase tracking-[0.35em] text-white transition hover:bg-stone-900">
+            Send message
+          </button>
+          <p x-show="sent" x-cloak class="mt-4 text-sm text-stone-600">
+            Thanks, your message has been sent.
+          </p>
+        </form>
+      </section>
+
+      <section class="mt-10 overflow-hidden border border-stone-200 bg-white shadow-soft">
+        <img src="./assets/images/contact-map.jpg" alt="Map" class="h-[420px] w-full object-cover" />
+      </section>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

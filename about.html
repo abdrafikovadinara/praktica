@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f5ef" />
+    <title>Moon - About</title>
+    <link rel="stylesheet" href="./assets/site.css" />
+    <script defer src="./assets/tailwind.config.js"></script>
+    <script defer src="https://cdn.tailwindcss.com"></script>
+    <script defer src="./assets/data.js"></script>
+    <script defer src="./assets/site.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  </head>
+  <body data-page="about" class="min-h-screen bg-paper text-stone-700">
+    <div data-site-header></div>
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <section class="overflow-hidden border border-stone-200 bg-white shadow-soft">
+        <div class="grid gap-8 p-8 lg:grid-cols-[1fr_1.1fr] lg:p-12">
+          <div class="flex flex-col justify-center">
+            <p class="text-[10px] uppercase tracking-[0.45em] text-stone-500">About Moon</p>
+            <h1 class="mt-4 max-w-lg font-display text-5xl text-stone-900">Moon's handmade ceramic products have been around since 1950.</h1>
+            <p class="mt-5 max-w-xl text-sm leading-7 text-stone-500">
+              We started with a small workshop and grew into a collection of objects that keep the same calm
+              proportion, tactile glaze and human scale.
+            </p>
+          </div>
+          <img src="./assets/images/home-hero.jpg" alt="Craft workshop" class="min-h-[320px] w-full object-cover" />
+        </div>
+      </section>
+
+      <section class="mt-10 grid gap-6 lg:grid-cols-2">
+        <div class="overflow-hidden border border-stone-200 bg-white shadow-soft">
+          <img src="./assets/images/home-promo.jpg" alt="Story of Moon" class="aspect-[4/3] w-full object-cover" />
+        </div>
+        <div class="rounded-[2rem] border border-stone-200 bg-white p-8 shadow-soft sm:p-10">
+          <p class="text-[10px] uppercase tracking-[0.45em] text-stone-500">Our journey</p>
+          <h2 class="mt-4 font-display text-4xl text-stone-900">Quiet design with a sense of permanence</h2>
+          <p class="mt-5 text-sm leading-7 text-stone-500">
+            Moon is about clean shapes, balanced color and a material palette that works naturally in modern interiors.
+          </p>
+
+          <div x-data="{ items: moonData.aboutStats }" class="mt-8 grid gap-4 sm:grid-cols-2">
+            <template x-for="item in items" :key="item.label">
+              <div class="rounded-2xl border border-stone-200 bg-paper px-5 py-6">
+                <div class="font-display text-4xl text-stone-900" x-text="item.value"></div>
+                <div class="mt-1 text-xs uppercase tracking-[0.35em] text-stone-500" x-text="item.label"></div>
+              </div>
+            </template>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-10 grid gap-6 md:grid-cols-3" x-data="{ items: moonData.values }">
+        <template x-for="item in items" :key="item.title">
+          <article class="rounded-[2rem] border border-stone-200 bg-white p-8 shadow-soft">
+            <p class="text-[10px] uppercase tracking-[0.45em] text-stone-500" x-text="item.title"></p>
+            <p class="mt-4 text-sm leading-7 text-stone-500" x-text="item.text"></p>
+          </article>
+        </template>
+      </section>
+
+      <section class="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+        <div class="rounded-[2rem] border border-stone-200 bg-white p-8 shadow-soft sm:p-10">
+          <p class="text-[10px] uppercase tracking-[0.45em] text-stone-500">Milestones</p>
+          <h2 class="mt-4 font-display text-4xl text-stone-900">A small timeline of our studio</h2>
+          <div class="mt-8 space-y-6">
+            <div class="flex gap-5 border-b border-stone-200 pb-6">
+              <span class="font-display text-4xl text-stone-900">1950</span>
+              <div>
+                <p class="font-medium text-stone-900">First kiln</p>
+                <p class="mt-1 text-sm leading-7 text-stone-500">The first workshop opened with a handful of hand-thrown dishes and bowls.</p>
+              </div>
+            </div>
+            <div class="flex gap-5 border-b border-stone-200 pb-6">
+              <span class="font-display text-4xl text-stone-900">1984</span>
+              <div>
+                <p class="font-medium text-stone-900">New glazes</p>
+                <p class="mt-1 text-sm leading-7 text-stone-500">We refined the muted palette that defines Moon today.</p>
+              </div>
+            </div>
+            <div class="flex gap-5">
+              <span class="font-display text-4xl text-stone-900">2024</span>
+              <div>
+                <p class="font-medium text-stone-900">Global studio</p>
+                <p class="mt-1 text-sm leading-7 text-stone-500">Moon now ships a focused collection of calm tableware and decorative pieces.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
+          <div class="overflow-hidden border border-stone-200 bg-white shadow-soft">
+            <img src="./assets/images/home-hero.jpg" alt="Clay studio" class="aspect-[4/3] w-full object-cover" />
+          </div>
+          <div class="rounded-[2rem] border border-stone-200 bg-ink p-8 text-white shadow-soft sm:p-10">
+            <p class="text-[10px] uppercase tracking-[0.45em] text-white/60">Our promise</p>
+            <h3 class="mt-4 font-display text-4xl">Made to live alongside you</h3>
+            <p class="mt-5 text-sm leading-7 text-white/72">
+              We design pieces for the table, the shelf and the small rituals that shape a home.
+            </p>
+            <a href="contact.html" class="mt-8 inline-flex items-center border border-white/30 px-5 py-3 text-xs uppercase tracking-[0.35em] text-white transition hover:bg-white hover:text-ink">
+              Contact us
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div data-site-footer></div>
+  </body>
+</html>

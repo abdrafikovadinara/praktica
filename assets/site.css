@@ -1,0 +1,26 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap");
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: #433b35;
+  background:
+    radial-gradient(circle at top left, rgba(197, 143, 113, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(63, 59, 71, 0.07), transparent 22%),
+    #f8f5ef;
+}
+
+img {
+  display: block;
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+::selection {
+  background: rgba(197, 143, 113, 0.24);
+}
